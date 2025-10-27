@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditrust - วิทยาศาสตร์แห่งอากาศบริสุทธิ์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ตั้งค่าฟอนต์หลัก */
+        body {
+            font-family: 'Inter', 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ปรับแต่งสไตล์ของ <details> (Accordion) */
+        details {
+            border: 1px solid #e2e8f0; /* slate-200 */
+            border-radius: 0.5rem; /* rounded-lg */
+            margin-bottom: 1rem; /* mb-4 */
+            overflow: hidden; /* สำหรับขอบมน */
+        }
+        details[open] {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); /* shadow-md */
+        }
+        summary {
+            cursor: pointer;
+            padding: 1.5rem; /* p-6 */
+            font-weight: 600; /* font-semibold */
+            font-size: 1.125rem; /* text-lg */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8fafc; /* slate-50 */
+            transition: background-color 0.2s;
+        }
+        summary:hover {
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 400;
+            transition: transform 0.2s ease-in-out;
+        }
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        .details-content {
+            padding: 1.5rem; /* p-6 */
+            border-top: 1px solid #e2e8f0; /* border-t */
+            line-height: 1.7;
+        }
+        .details-content h3 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            margin-top: 1.5rem; /* mt-6 */
+            margin-bottom: 0.5rem; /* mb-2 */
+            color: #1e3a8a; /* text-blue-800 */
+        }
+        .details-content p, .details-content li {
+            margin-bottom: 1rem; /* mb-4 */
+            color: #334155; /* slate-700 */
+        }
+        .details-content ul {
+            list-style-type: disc;
+            padding-left: 1.5rem; /* pl-6 */
+        }
+        .details-content strong {
+            color: #1e293b; /* slate-800 */
+        }
+        
+        /* สไตล์ปุ่มเลือกภาษา */
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem; /* rounded-md */
+            transition: all 0.2s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .lang-btn.active {
+            background-color: #2563eb; /* bg-blue-600 */
+            color: white;
+        }
+        .lang-btn:not(.active):hover {
+            background-color: #f1f5f9; /* bg-slate-100 */
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <!-- Logo -->
+            <div>
+                <span class="text-3xl font-bold text-blue-700">Meditrust</span>
+            </div>
+            
+            <!-- Language Switcher -->
+            <div class="flex space-x-2">
+                <button id="btn-th" class="lang-btn active" onclick="setLanguage('th')">ไทย</button>
+                <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+                <button id="btn-zh" class="lang-btn" onclick="setLanguage('zh')">中文</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-16">
+            <!--  -->
+            <div class="w-full max-w-md mx-auto mb-8">
+                 <img src="https://placehold.co/600x400/EBF8FF/3182CE?text=Meditrust+Air+Purifier" alt="Meditrust Air Purifier" class="w-full h-auto rounded-lg shadow-lg">
+            </div>
+
+            <h1 class="lang-content text-4xl md:text-5xl font-bold text-blue-800 mb-4"
+                data-th="วิทยาศาสตร์เพื่อสุขภาพที่ดีกว่า"
+                data-en="The Science for Better Health"
+                data-zh="为了更健康的科学">
+                วิทยาศาสตร์เพื่อสุขภาพที่ดีกว่า
+            </h1>
+            <p class="lang-content text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto"
+               data-th="ที่ Meditrust เราเชื่อว่าอากาศบริสุทธิ์ที่แท้จริงเริ่มต้นจากวัสดุที่ปลอดภัยที่สุด นี่คือเหตุผลที่เราเลือกส่วนประกอบทุกชิ้นอย่างพิถีพิถัน"
+               data-en="At Meditrust, we believe truly clean air starts with the safest materials. Here’s the science behind why we meticulously choose every component."
+               data-zh="在 Meditrust，我们相信真正洁净的空气始于最安全的材料。这就是我们精心挑选每一个组件背后的科学。">
+               ที่ Meditrust เราเชื่อว่าอากาศบริสุทธิ์ที่แท้จริงเริ่มต้นจากวัสดุที่ปลอดภัยที่สุด นี่คือเหตุผลที่เราเลือกส่วนประกอบทุกชิ้นอย่างพิถีพิถัน
+            </p>
+        </section>
+
+        <!-- Informational Content -->
+        <section>
+            <h2 class="lang-content text-3xl font-bold text-center mb-10"
+                data-th="การวิเคราะห์วัสดุเครื่องฟอกอากาศทั่วโลกเพื่อสุขภาพที่ดีที่สุด"
+                data-en="Global Air Purifier Material Analysis for Optimal Health"
+                data-zh="全球空气净化器材料分析，实现最佳健康">
+                การวิเคราะห์วัสดุเครื่องฟอกอากาศทั่วโลกเพื่อสุขภาพที่ดีที่สุด
+            </h2>
+
+            <!-- Language Content Wrappers -->
+
+            <!-- ================== THAI CONTENT ================== -->
+            <div id="lang-th" class="lang-wrapper">
+                <!-- Part 1 -->
+                <details>
+                    <summary>ส่วนที่ 1: แกนหลักของการฟอกอากาศ: การวิเคราะห์เชิงลึกเกี่ยวกับไส้กรอง</summary>
+                    <div class="details-content">
+                        <p>ส่วนที่เป็นรากฐานนี้จะทำการวิเคราะห์วัสดุที่ทำหน้าที่หลักในการฟอกอากาศ นั่นคือ การดักจับอนุภาคและการดูดซับมลพิษในรูปของก๊าซ การวิเคราะห์จะมุ่งเน้นไปที่วิทยาศาสตร์วัสดุ คุณลักษณะด้านประสิทธิภาพ และที่สำคัญที่สุดคือ ผลกระทบโดยตรงต่อสุขภาพจากการเลือกใช้วัสดุแต่ละชนิด</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/F0F9FF/0284C7?text=Microscopic+Filter+Fibers" alt="Microscopic Filter Fibers" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>1.1 ไส้กรองเชิงกลสำหรับฝุ่นละออง</h3>
+                        <p>ส่วนย่อยนี้จะวิเคราะห์วัสดุที่เป็นรากฐานของการกำจัดอนุภาค โดยเน้นที่องค์ประกอบและความปลอดภัยของแผ่นกรองประสิทธิภาพสูง</p>
+                        <strong>แผ่นกรองอากาศประสิทธิภาพสูง (HEPA) และแผ่นกรองอากาศประสิทธิภาพสูงพิเศษ (ULPA)</strong>
+                        <p>เป็นการวิเคราะห์เปรียบเทียบวัสดุพื้นฐานที่พบบ่อยที่สุดสองชนิด:</p>
+                        <ul>
+                            <li><strong>เส้นใยแก้วโบโรซิลิเกต (ไฟเบอร์กลาส):</strong> วัสดุแบบดั้งเดิม ประสิทธิภาพเริ่มต้นสูง แต่เปราะบางและเสี่ยงต่อความเสียหายจากความชื้น</li>
+                            <li><strong>พอลิเมอร์สังเคราะห์ (พอลิโพรไพลีน, พอลิเอสเตอร์):</strong> ทนทานกว่า ทนความชื้น และสามารถใช้ประจุไฟฟ้าสถิตเพื่อเพิ่มประสิทธิภาพโดยไม่เพิ่มความต้านทานอากาศ</li>
+                        </ul>
+                        <strong>การประเมินด้านสุขภาพและความปลอดภัย—ประเด็นถกเถียงเรื่องการหลุดร่วงของเส้นใย</strong>
+                        <p>แม้จะมีการศึกษาที่ยืนยันว่าแผ่นกรองทั้งสองชนิดมีการหลุดร่วงของเส้นใยน้อยมาก แต่ความเห็นพ้องต้องกันของผู้เชี่ยวชาญคือ ความเสี่ยงนี้มีน้อยมาก และประโยชน์จากการกำจัดอนุภาคอันตรายนั้นมีน้ำหนักมากกว่าอย่างเทียบไม่ติด</p>
+                        <strong>สารยึดเกาะและกาวในการประกอบแผ่นกรอง</strong>
+                        <p>กาวคุณภาพต่ำสามารถปล่อยสารประกอบอินทรีย์ระเหยง่าย (VOCs) ออกมาในกระแสลมที่ "สะอาด" ซึ่งเป็นการบั่นทอนวัตถุประสงค์ของเครื่องฟอกอากาศ การเลือกใช้กาวที่เป็นไปตามข้อกำหนดของ FDA หรือมีกลิ่นน้อยจึงเป็นทางเลือกที่ดีต่อสุขภาพมากกว่า</p>
+
+                        <h3>1.2 ไส้กรองดูดซับสำหรับมลพิษในรูปก๊าซ</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/F0F9FF/0284C7?text=Activated+Carbon+Pores" alt="Activated Carbon Pores" class="w-full h-auto rounded-lg my-4">
+                        <p>ส่วนนี้จะมุ่งเน้นไปที่วัสดุที่ออกแบบมาเพื่อกำจัดก๊าซ กลิ่น และ VOCs</p>
+                        <strong>ถ่านกัมมันต์: การศึกษาเปรียบเทียบ</strong>
+                        <ul>
+                            <li><strong>ถ่านกะลามะพร้าว:</strong> มีรูพรุนขนาดเล็ก (micropores) หนาแน่นสูง ยอดเยี่ยมในการดูดซับ VOCs โมเลกุลเล็ก เป็นทรัพยากรหมุนเวียนและมีความบริสุทธิ์สูง</li>
+                            <li><strong>ถ่านหิน:</strong> มีรูพรุนขนาดเล็กและขนาดกลางผสมกัน อาจมีสิ่งเจือปนสูงกว่า</li>
+                            <li><strong>ถ่านไม้:</strong> ส่วนใหญ่มีรูพรุนขนาดใหญ่ ไม่เหมาะสำหรับ VOCs ขนาดเล็ก</li>
+                        </ul>
+                        <p><strong>สรุปด้านสุขภาพ:</strong> ถ่านกัมมันต์จากกะลามะพร้าวเกรดสูงเป็นตัวเลือกที่เหนือกว่าสำหรับการกำจัด VOCs</p>
+                        <strong>มาตรฐานความบริสุทธิ์และประสิทธิภาพ</strong>
+                        <p>มาตรฐาน ASTM (เช่น ASTM D3467) ช่วยให้มั่นใจได้ว่าไส้กรองถ่านกัมมันต์มีความบริสุทธิ์สูง ทนทาน และมีความสามารถในการดูดซับสูง</p>
+
+                        <h3>1.3 ข้อควรพิจารณาเพิ่มเติมเกี่ยวกับไส้กรอง</h3>
+                        <p>แผ่นกรองใยสังเคราะห์ที่มีประจุไฟฟ้าสถิตอาจมีประสิทธิภาพลดลงเมื่อเวลาผ่านไป เนื่องจากประจุอาจสลายไป</p>
+                    </div>
+                </details>
+
+                <!-- Part 2 -->
+                <details>
+                    <summary>ส่วนที่ 2: เทคโนโลยีขั้นสูงและผลกระทบต่อสุขภาพที่เกี่ยวข้อง</summary>
+                    <div class="details-content">
+                        <p>ส่วนนี้จะประเมินเทคโนโลยีการฟอกอากาศแบบ "แอคทีฟ" ซึ่งพยายามเปลี่ยนแปลงหรือทำลายมลพิษ ซึ่งมีความเสี่ยงในการสร้างผลพลอยได้ใหม่ที่อาจเป็นอันตราย</p>
+
+                        <h3>2.1 วิธีการฟอกอากาศแบบอิเล็กทรอนิกส์และการเกิดผลพลอยได้</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/FFFBEB/B45309?text=Ozone+Warning" alt="Ozone Warning" class="w-full h-auto rounded-lg my-4">
+                        <strong>โอโซนในฐานะผลพลอยได้: ไอออไนเซอร์และเครื่องตกตะกอนไฟฟ้าสถิต</strong>
+                        <p>เทคโนโลยีเหล่านี้ผลิตก๊าซโอโซน ($O_3$) ซึ่งเป็นพิษและระคายเคืองต่อปอด หน่วยงานกำกับดูแลอย่าง EPA, FDA และ CARB ต่างเตือนหรือจำกัดการใช้อุปกรณ์ที่สร้างโอโซนในพื้นที่ที่มีคนอยู่อาศัย</p>
+                        
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/FEF2F2/B91C1C?text=PCO+Reaction+->+Formaldehyde" alt="PCO Byproducts" class="w-full h-auto rounded-lg my-4">
+                        <strong>ปฏิกิริยาออกซิเดชันด้วยภาพถ่าย (PCO): ประสิทธิภาพเทียบกับผลพลอยได้ที่เป็นอันตราย</strong>
+                        <p>เทคโนโลยี PCO ใช้แสง UV กับตัวเร่งปฏิกิริยา (เช่น $TiO_2$) เพื่อทำลาย VOCs</p>
+                        <p><strong>ข้อบกพร่องที่สำคัญ—ปฏิกิริยาออกซิเดชันที่ไม่สมบูรณ์:</strong> การศึกษาทางวิทยาศาสตร์พบว่า PCO สามารถสร้างผลพลอยได้ที่เป็นอันตราย เช่น <strong>ฟอร์มาลดีไฮด์</strong> และ <strong>อะซีตัลดีไฮด์</strong> ซึ่งเป็นสารพิษและสารก่อมะเร็ง</p>
+                        <p><strong>ข้อสรุป:</strong> เทคโนโลยีที่ปลอดภัยที่สุดคือแบบ "หักลบ" (เช่น HEPA, คาร์บอน) ที่กำจัดมลพิษออกไป ไม่ใช่แบบ "ทำปฏิกิริยา" (PCO, ไอออไนเซอร์) ที่พยายามเปลี่ยนแปลงมลพิษและสร้างความเสี่ยงใหม่</p>
+
+                        <h3>2.2 การฉายรังสีอัลตราไวโอเลตเพื่อฆ่าเชื้อ (UV-C)</h3>
+                        <p>ประสิทธิภาพของ UV-C ขึ้นอยู่กับ "เวลาคงอยู่" ซึ่งในกระแสลมที่เคลื่อนที่เร็วอาจสั้นเกินไป นอกจากนี้ หลอด UV บางชนิด (185 นาโนเมตร) สามารถสร้างโอโซนได้ ระบบที่ปลอดภัยควรใช้หลอด 254 นาโนเมตรเท่านั้น</p>
+                    </div>
+                </details>
+
+                <!-- Part 3 -->
+                <details>
+                    <summary>ส่วนที่ 3: โครงสร้างตัวเครื่อง: วัสดุสำหรับตัวถังและส่วนประกอบ</summary>
+                    <div class="details-content">
+                        <p>ตัวถังและโครงสร้างภายในเป็นแหล่งที่อาจปล่อยสารเคมีระดับต่ำในระยะยาว (off-gassing) ซึ่งสามารถเพิ่มระดับ VOCs ภายในอาคารได้</p>
+                        <!-- [Image of polypropylene chemical structure] -->
+                        <img src="https://placehold.co/800x300/F0FDF4/166534?text=Safe+Material:+Polypropylene" alt="Polypropylene" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>3.1 เทอร์โมพลาสติกที่ใช้กันทั่วไปในเครื่องใช้ไฟฟ้า</h3>
+                        <ul>
+                            <li><strong>อะคริโลไนไตรล์ บิวทาไดอีน สไตรีน (ABS):</strong> แข็งแกร่ง สวยงาม แต่อาจปล่อยโมโนเมอร์ของสไตรีนหากได้รับความร้อนสูง</li>
+                            <li><strong>พอลิโพรไพลีน (PP):</strong> ถือเป็นหนึ่งในพลาสติกที่ปลอดภัยที่สุด ทนทานต่อสารเคมีสูง ได้รับการอนุมัติจาก FDA สำหรับการสัมผัสอาหาร และปราศจาก BPA</li>
+                        </ul>
+                        <p><strong>ข้อสรุป:</strong> จากมุมมองด้านสุขภาพ พอลิโพรไพลีน (PP) เป็นตัวเลือกที่เหนือกว่า</p>
+
+                        <h3>3.2 บทบาทของการรับรองวัสดุโดยบุคคลที่สาม</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/300x300/F0FDF4/166534?text=GREENGUARD+Gold" alt="GREENGUARD Gold Logo" class="w-48 h-auto rounded-full my-4 mx-auto">
+                        <strong>การรับรอง GREENGUARD และ GREENGUARD Gold:</strong>
+                        <p>บริหารงานโดย Underwriters Laboratories (UL) เพื่อทดสอบผลิตภัณฑ์ว่ามีการปล่อยสารเคมีต่ำ มาตรฐาน GREENGUARD Gold นั้นเข้มงวดกว่า ออกแบบมาสำหรับสภาพแวดล้อมที่ละเอียดอ่อน</p>
+                        <p><strong>ความเกี่ยวข้อง:</strong> เครื่องฟอกอากาศที่ได้รับการรับรอง GREENGUARD Gold ให้ความมั่นใจว่าตัวอุปกรณ์เองจะไม่เป็นแหล่งกำเนิดมลพิษ</p>
+                    </div>
+                </details>
+
+                <!-- Part 4 -->
+                <details>
+                    <summary>ส่วนที่ 4: กรอบการกำกับดูแลระดับโลกสำหรับความปลอดภัยและประสิทธิภาพ</summary>
+                    <div class="details-content">
+                        <p>ส่วนนี้จะสังเคราะห์ภาพรวมของมาตรฐานและกฎระเบียบระหว่างประเทศ</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x200/EFF6FF/1E40AF?text=Global+Standards:+CARB,+RoHS,+AHAM" alt="Global Standards Logos" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>4.1 มาตรฐานอเมริกาเหนือ (สหรัฐอเมริกา)</h3>
+                        <ul>
+                            <li><strong>EPA (สำนักงานปกป้องสิ่งแวดล้อม):</strong> ให้คำแนะนำ แต่ไม่รับรองอุปกรณ์ เตือนเกี่ยวกับโอโซน</li>
+                            <li><strong>CARB (คณะกรรมการทรัพยากรทางอากาศแห่งแคลิฟอร์เนีย):</strong> มีโครงการรับรองภาคบังคับที่เข้มงวดที่สุดในสหรัฐฯ โดยจำกัดโอโซนไม่เกิน 50 ppb</li>
+                            <li><strong>AHAM (สมาคมผู้ผลิตเครื่องใช้ไฟฟ้าภายในบ้าน):</strong> กำหนดมาตรฐานประสิทธิภาพ (CADR) ซึ่งวัดความเร็วและประสิทธิภาพในการกำจัดควัน ฝุ่น และละอองเกสร</li>
+                        </ul>
+
+                        <h3>4.2 กฎระียบของยุโรปและสวิตเซอร์แลนด์</h3>
+                        <ul>
+                            <li><strong>RoHS (การจำกัดการใช้สารอันตราย):</strong> กฎหมายของสหภาพยุโรปที่จำกัดสารอันตราย 10 ชนิด (เช่น ตะกั่ว, ปรอท, พทาเลต) ในอุปกรณ์อิเล็กทรอนิกส์</li>
+                            <li><strong>REACH (การจดทะเบียนและการประเมินสารเคมี):</strong> ควบคุมการใช้สารเคมีและกำหนดให้รายงานการมีอยู่ของสารที่น่ากังวลสูง (SVHCs)</li>
+                        </ul>
+
+                        <h3>4.3 มาตรฐานสำคัญของเอเชีย</h3>
+                        <p>จีน, ญี่ปุ่น และเกาหลีใต้ ต่างก็มีมาตรฐานของตนเอง (เช่น GB/T, JEM, KC) ซึ่งครอบคลุมทั้งด้านประสิทธิภาพ (คล้าย CADR), ความปลอดภัยทางไฟฟ้า และประสิทธิภาพพลังงาน</p>
+
+                        <p><strong>ข้อสรุป:</strong> ไม่มีมาตรฐานใดเพียงมาตรฐานเดียวที่ครอบคลุมทุกอย่าง การประเมินที่คำนึงถึงสุขภาพอย่างแท้จริงต้องการ "การตรวจสอบสามเส้า": <strong>ประสิทธิภาพ</strong> (CADR), <strong>ความปลอดภัยจากผลพลอยได้</strong> (CARB) และ <strong>การปล่อยสารจากวัสดุ</strong> (GREENGUARD Gold)</p>
+                    </div>
+                </details>
+
+                <!-- Part 5 -->
+                <details>
+                    <summary>ส่วนที่ 5: การสังเคราะห์และข้อเสนอแนะในการเลือกเครื่องฟอกอากาศที่ดีต่อสุขภาพที่สุด</summary>
+                    <div class="details-content">
+                        <p>ส่วนสุดท้ายนี้จะสังเคราะห์การวิเคราะห์ทั้งหมดให้เป็นกรอบการทำงานที่ปฏิบัติได้จริง</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/E0F2FE/0891B2?text=Blueprint:+The+Optimal+Air+Purifier" alt="Optimal Purifier Blueprint" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>5.1 พิมพ์เขียวสำหรับเครื่องฟอกอากาศที่เหมาะสมที่สุดต่อสุขภาพ</h3>
+                        <ul>
+                            <li><strong>ตัวถัง:</strong> พอลิโพรไพลีน (PP) และได้รับการรับรอง <strong>GREENGUARD Gold</strong></li>
+                            <li><strong>ขั้นตอนที่ 1 (ก๊าซ):</strong> ถ่านกัมมันต์จาก<strong>กะลามะพร้าว</strong>แบบเม็ดหนา เกรดสูง (ตามมาตรฐาน ASTM)</li>
+                            <li><strong>ขั้นตอนที่ 2 (ฝุ่น):</strong> แผ่นกรอง HEPA แท้ (H13+) ที่ทำจาก<strong>ใยสังเคราะห์</strong> (พอลิโพรไพลีน) และใช้กาว VOCs ต่ำ</li>
+                            <li><strong>เทคโนโลยี:</strong> <strong>พาสซีฟเท่านั้น</strong> (กรองและดูดซับ) <strong>ไม่เอา</strong> ไอออไนเซอร์, PCO หรือเครื่องตกตะกอนไฟฟ้าสถิต</li>
+                            <li><strong>การปฏิบัติตาม:</strong> ได้รับการรับรอง <strong>CARB</strong> (ปลอดภัยจากโอโซน) และ <strong>CE Mark</strong> (ปฏิบัติตาม RoHS)</li>
+                        </ul>
+
+                        <h3>5.2 กรอบการตรวจสอบ: รายการตรวจสอบตามหลักฐาน</h3>
+                        <p>มองหา "สามประสาน" ของการรับรอง:</p>
+                        <ol class="list-decimal pl-6">
+                            <li><strong>CARB Certified:</strong> (ขาดไม่ได้) รับประกันความปลอดภัยจากโอโซน</li>
+                            <li><strong>GREENGUARD Gold Certified:</strong> ยืนยันการปล่อยสารเคมีต่ำจากตัวเครื่อง</li>
+                            <li><strong>AHAM Verifide (CADR):</strong> ยืนยันประสิทธิภาพในการกำจัดอนุภาค</li>
+                        </ol>
+                        <p><strong>ระบุสัญญาณอันตราย:</strong> หลีกเลี่ยงคำว่า "ไอออไนเซชัน", "พลาสมา", "ออกซิเจนที่ถูกกระตุ้น" และตั้งข้อสงสัยอย่างสูงต่อ PCO</p>
+                        
+                        <h3>5.3 การประเมินสรุปโดยผู้เชี่ยวชาญ</h3>
+                        <p>ระบบหลายขั้นตอนที่ใช้ HEPA (เชิงกล) และถ่านกัมมันต์ (ดูดซับ) ยังคงเป็นแนวทางที่ปลอดภัยที่สุดและได้รับการพิสูจน์ทางวิทยาศาสตร์แล้ว ความเสี่ยงที่ยิ่งใหญ่ที่สุดไม่ได้มาจากไส้กรอง แต่มาจาก "คุณสมบัติ" ทางอิเล็กทรอนิกส์ที่สร้างผลพลอยได้ที่เป็นอันตราย และการปล่อยแก๊สของวัสดุคุณภาพต่ำ</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ================== ENGLISH CONTENT ================== -->
+            <div id="lang-en" class="lang-wrapper hidden">
+                <!-- Part 1 -->
+                <details>
+                    <summary>Part 1: The Core of Purification: An In-Depth Filter Analysis</summary>
+                    <div class="details-content">
+                        <p>This foundational section analyzes the materials that perform the primary functions of air purification: particle capture and gaseous pollutant adsorption. The analysis focuses on material science, performance characteristics, and, most importantly, the direct health implications of each material choice.</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/F0F9FF/0284C7?text=Microscopic+Filter+Fibers" alt="Microscopic Filter Fibers" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>1.1 Mechanical Filters for Particulate Matter</h3>
+                        <p>This subsection analyzes the foundational materials for particle removal, focusing on the composition and safety of high-efficiency media.</p>
+                        <strong>High-Efficiency Particulate Air (HEPA) and Ultra-Low Penetration Air (ULPA) Filters</strong>
+                        <p>A comparative analysis of the two most common base materials:</p>
+                        <ul>
+                            <li><strong>Borosilicate Glass Fibers (Fiberglass):</strong> The traditional material. High initial efficiency but is known to be brittle and susceptible to damage from moisture.</li>
+                            <li><strong>Synthetic Polymers (Polypropylene, Polyester):</strong> More durable, moisture-resistant, and can hold an electrostatic charge to boost efficiency without significantly increasing air resistance.</li>
+                        </ul>
+                        <strong>Health & Safety Assessment—The Fiber-Shedding Debate</strong>
+                        <p>While studies confirm minimal fiber shedding from both types, the expert consensus is that this risk is negligible, and the benefits of removing harmful ambient particles overwhelmingly outweigh it.</p>
+                        <strong>Binders and Adhesives in Filter Assembly</strong>
+                        <p>Low-quality adhesives can off-gas Volatile Organic Compounds (VOCs) into the "clean" airstream, undermining the purifier's purpose. Adhesives that meet FDA requirements or are low-odor are healthier choices.</p>
+
+                        <h3>1.2 Adsorptive Filters for Gaseous Pollutants</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/F0F9FF/0284C7?text=Activated+Carbon+Pores" alt="Activated Carbon Pores" class="w-full h-auto rounded-lg my-4">
+                        <p>This section focuses on materials designed to remove gases, odors, and VOCs.</p>
+                        <strong>Activated Carbon: A Comparative Study</strong>
+                        <ul>
+                            <li><strong>Coconut Shell Carbon:</strong> Characterized by a high density of micropores, making it excellent for adsorbing small-molecule VOCs. It's a renewable resource and has high purity.</li>
+                            <li><strong>Coal-Based Carbon:</strong> A mix of micropores and mesopores. May have higher impurity levels.</li>
+                            <li><strong>Wood-Based Carbon:</strong> Primarily macropores, less effective for small VOCs.</li>
+                        </ul>
+                        <p><strong>Health Conclusion:</strong> High-grade coconut shell carbon is the superior choice for VOC removal.</p>
+                        <strong>Purity and Performance Standards</strong>
+                        <p>ASTM standards (e.g., ASTM D3467) ensure the activated carbon filter has high purity, durability, and high adsorption capacity.</p>
+
+                        <h3>1.3 Additional Filter Considerations</h3>
+                        <p>Electrostatically charged synthetic filters may see their performance degrade over time as the charge dissipates.</p>
+                    </div>
+                </details>
+
+                <!-- Part 2 -->
+                <details>
+                    <summary>Part 2: Advanced Technologies and Their Health Implications</summary>
+                    <div class="details-content">
+                        <p>This section critically evaluates "active" or "electronic" purification technologies, which attempt to alter or destroy pollutants, a process with an inherent risk of creating new, potentially more harmful byproducts.</p>
+
+                        <h3>2.1 Electronic Purification Methods and Byproduct Generation</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/FFFBEB/B45309?text=Ozone+Warning" alt="Ozone Warning" class="w-full h-auto rounded-lg my-4">
+                        <strong>Ozone as a Byproduct: Ionizers and Electrostatic Precipitators (ESPs)</strong>
+                        <p>These technologies produce ozone gas ($O_3$), a known lung irritant. Regulatory bodies like the EPA, FDA, and CARB all warn against or limit ozone-generating devices in occupied spaces.</p>
+                        
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/FEF2F2/B91C1C?text=PCO+Reaction+->+Formaldehyde" alt="PCO Byproducts" class="w-full h-auto rounded-lg my-4">
+                        <strong>Photocatalytic Oxidation (PCO): Efficacy vs. Hazardous Byproducts</strong>
+                        <p>PCO technology uses UV light on a catalyst (e.g., $TiO_2$) to destroy VOCs.</p>
+                        <p><strong>The Critical Flaw—Incomplete Oxidation:</strong> Scientific studies have repeatedly shown PCO can generate harmful byproducts, including <strong>formaldehyde</strong> and <strong>acetaldehyde</strong>—known toxins and carcinogens.</p>
+                        <p><strong>Conclusion:</strong> The safest technologies are "subtractive" (like HEPA, carbon) that physically remove pollutants, not "reactive" (PCO, ionizers) that try to change them and create new risks.</p>
+
+                        <h3>2.2 Ultraviolet Germicidal Irradiation (UV-C)</h3>
+                        <p>UV-C's effectiveness depends on "dwell time," which may be too short in a fast-moving airstream. Furthermore, some UV lamps (185nm) can produce ozone. Safe systems must use 254nm lamps only.</p>
+                    </div>
+                </details>
+
+                <!-- Part 3 -->
+                <details>
+                    <summary>Part 3: Structural Housing: Materials for the Body and Components</summary>
+                    <div class="details-content">
+                        <p>The chassis and internal structure are a potential source of long-term, low-level chemical off-gassing, which can add to indoor VOC levels.</p>
+                        <!-- [Image of polypropylene chemical structure] -->
+                        <img src="https://placehold.co/800x300/F0FDF4/166534?text=Safe+Material:+Polypropylene" alt="Polypropylene" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>3.1 Common Thermoplastics in Appliances</h3>
+                        <ul>
+                            <li><strong>Acrylonitrile Butadiene Styrene (ABS):</strong> Strong, good finish, but can release styrene monomers if heated.</li>
+                            <li><strong>Polypropylene (PP):</strong> Considered one of the safest commercial plastics. Excellent chemical resistance, FDA-approved for food contact, and BPA-free.</li>
+                        </ul>
+                        <p><strong>Conclusion:</strong> From a health perspective, Polypropylene (PP) is the superior choice.</p>
+
+                        <h3>3.2 The Role of Third-Party Material Certifications</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/300x300/F0FDF4/166534?text=GREENGUARD+Gold" alt="GREENGUARD Gold Logo" class="w-48 h-auto rounded-full my-4 mx-auto">
+                        <strong>GREENGUARD and GREENGUARD Gold Certification:</strong>
+                        <p>Administered by Underwriters Laboratories (UL), this program tests products for low chemical emissions. The GREENGUARD Gold standard is even stricter, designed for sensitive environments.</p>
+                        <p><strong>Relevance:</strong> A GREENGUARD Gold certified air purifier provides assurance that the device itself will not be a source of pollution.</p>
+                    </div>
+                </details>
+
+                <!-- Part 4 -->
+                <details>
+                    <summary>Part 4: Global Regulatory Frameworks for Safety and Performance</summary>
+                    <div class="details-content">
+                        <p>This section synthesizes the complex landscape of international standards and regulations.</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x200/EFF6FF/1E40AF?text=Global+Standards:+CARB,+RoHS,+AHAM" alt="Global Standards Logos" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>4.1 North American Standards (USA)</h3>
+                        <ul>
+                            <li><strong>EPA (Environmental Protection Agency):</strong> Provides guidance but does not certify devices. Warns against ozone.</li>
+                            <li><strong>CARB (California Air Resources Board):</strong> Runs the most stringent mandatory certification program in the US, limiting ozone to < 50 ppb.</li>
+                            <li><strong>AHAM (Association of Home Appliance Manufacturers):</strong> Sets the performance standard (CADR), measuring the speed and efficiency of removing smoke, dust, and pollen.</li>
+                        </ul>
+
+                        <h3>4.2 European & Swiss Regulations</h3>
+                        <ul>
+                            <li><strong>RoHS (Restriction of Hazardous Substances):</strong> An EU directive that restricts 10 hazardous substances (e.g., lead, mercury, phthalates) in electronics.</li>
+                            <li><strong>REACH (Registration, Evaluation, Authorisation of Chemicals):</strong> Governs chemical use and requires reporting of any "Substances of Very High Concern" (SVHCs).</li>
+                        </ul>
+
+                        <h3>4.3 Key Asian Standards</h3>
+                        <p>China (GB/T), Japan (JEM), and South Korea (KC) all have their own standards covering performance (similar to CADR), electrical safety, and energy efficiency.</p>
+
+                        <p><strong>Conclusion:</strong> No single standard covers everything. A true health-conscious assessment requires a "trifecta" of certifications: <strong>Performance</strong> (CADR), <strong>Byproduct Safety</strong> (CARB), and <strong>Material Emissions</strong> (GREENGUARD Gold).</p>
+                    </div>
+                </details>
+
+                <!-- Part 5 -->
+                <details>
+                    <summary>Part 5: Synthesis & Recommendations for Selecting the Healthiest Air Purifier</summary>
+                    <div class="details-content">
+                        <p>This final section synthesizes all preceding analysis into a practical, actionable framework.</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/E0F2FE/0891B2?text=Blueprint:+The+Optimal+Air+Purifier" alt="Optimal Purifier Blueprint" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>5.1 Blueprint for the Optimal Health-Based Air Purifier</h3>
+                        <ul>
+                            <li><strong>Housing:</strong> Polypropylene (PP) and <strong>GREENGUARD Gold</strong> certified.</li>
+                            <li><strong>Stage 1 (Gas):</strong> A deep-bed of high-grade, granular <strong>coconut shell</strong> activated carbon (ASTM compliant).</li>
+                            <li><strong>Stage 2 (Particle):</strong> A true HEPA (H13+) filter made from <strong>synthetic polymer</strong> (polypropylene) media, assembled with low-VOC glues.</li>
+                            <li><strong>Technology:</strong> <strong>Passive-only</strong> (filtration and adsorption). <strong>NO</strong> ionizers, PCO, or ESPs.</li>
+                            <li><strong>Compliance:</strong> <strong>CARB</strong> certified (ozone safety) and <strong>CE Mark</strong> (RoHS compliance).</li>
+                        </ul>
+
+                        <h3>5.2 The Verification Framework: An Evidence-Based Checklist</h3>
+                        <p>Look for the "trifecta" of certifications:</p>
+                        <ol class="list-decimal pl-6">
+                            <li><strong>CARB Certified:</strong> (Non-negotiable) Guarantees ozone safety.</li>
+                            <li><strong>GREENGUARD Gold Certified:</strong> Confirms low chemical emissions from the unit itself.</li>
+                            <li><strong>AHAM Verifide (CADR):</strong> Confirms particle removal performance claims.</li>
+                        </ol>
+                        <p><strong>Identify Technology Red Flags:</strong> Avoid any product marketing "ionization," "plasma," "activated oxygen." Be highly skeptical of PCO.</p>
+                        
+                        <h3>5.3 Final Expert Assessment</h3>
+                        <p>A multi-stage system using high-efficiency mechanical filtration (HEPA) and high-quality adsorption (activated carbon) remains the most scientifically validated, effective, and safest approach. The greatest health risks come not from the proven filters, but from electronic "features" that create harmful byproducts and off-gassing from low-quality construction materials.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ================== CHINESE CONTENT ================== -->
+            <div id="lang-zh" class="lang-wrapper hidden">
+                <!-- Part 1 -->
+                <details>
+                    <summary>第 1 部分：净化的核心：深入的过滤器分析</summary>
+                    <div class="details-content">
+                        <p>这个基础部分分析了执行空气净化主要功能的材料：颗粒捕获和气态污染物吸附。分析侧重于材料科学、性能特征，以及最重要的，每种材料选择对健康的直接影响。</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/F0F9FF/0284C7?text=显微镜下的过滤纤维" alt="Microscopic Filter Fibers" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>1.1 用于颗粒物的机械过滤器</h3>
+                        <p>本小节分析了去除颗粒的基础材料，重点是高效介质的成分和安全性。</p>
+                        <strong>高效颗粒空气 (HEPA) 和超低渗透空气 (ULPA) 过滤器</strong>
+                        <p>对两种最常见的基材进行比较分析：</p>
+                        <ul>
+                            <li><strong>硼硅酸盐玻璃纤维（玻璃纤维）：</strong> 传统材料。初始效率高，但已知易碎且易受潮湿损坏。</li>
+                            <li><strong>合成聚合物（聚丙烯、聚酯）：</strong> 更耐用、防潮，并能保持静电荷以提高效率，而不会显着增加空气阻力。</li>
+                        </ul>
+                        <strong>健康与安全评估——纤维脱落的争论</strong>
+                        <p>虽然研究证实两种类型的纤维脱落都极少，但专家共识是这种风险可以忽略不计，去除有害环境颗粒的好处远远超过它。</p>
+                        <strong>过滤器组件中的粘合剂和胶水</strong>
+                        <p>低质量的粘合剂会向“干净”的气流中释放挥发性有机化合物 (VOC)，从而破坏净化器的目的。符合 FDA 要求或低气味的粘合剂是更健康的选择。</p>
+
+                        <h3>1.2 用于气态污染物的吸附过滤器</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/F0F9FF/0284C7?text=活性炭孔隙" alt="Activated Carbon Pores" class="w-full h-auto rounded-lg my-4">
+                        <p>本节重点介绍旨在去除气体、气味和 VOC 的材料。</p>
+                        <strong>活性炭：比较研究</strong>
+                        <ul>
+                            <li><strong>椰壳炭：</strong> 特点是微孔密度高，非常适合吸附小分子 VOC。它是一种可再生资源，纯度高。</li>
+                            <li><strong>煤基炭：</strong> 微孔和中孔的混合体。杂质含量可能较高。</li>
+                            <li><strong>木基炭：</strong> 主要是大孔，对小分子 VOC 效果较差。</li>
+                        </ul>
+                        <p><strong>健康结论：</strong> 高等级椰壳炭是去除 VOC 的更优选择。</p>
+                        <strong>纯度和性能标准</strong>
+                        <p>ASTM 标准（例如 ASTM D3467）确保活性炭过滤器具有高纯度、耐用性和高吸附能力。</p>
+
+                        <h3>1.3 额外的过滤器注意事项</h3>
+                        <p>随着电荷消散，带静电的合成过滤器的性能可能会随着时间的推移而下降。</p>
+                    </div>
+                </details>
+
+                <!-- Part 2 -->
+                <details>
+                    <summary>第 2 部分：先进技术及其对健康的影响</summary>
+                    <div class="details-content">
+                        <p>本节严格评估“主动”或“电子”净化技术，这些技术试图改变或破坏污染物，这个过程具有产生新的、可能更有害的副产品的固有风险。</p>
+
+                        <h3>2.1 电子净化方法与副产物产生</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/FFFBEB/B45309?text=臭氧警告" alt="Ozone Warning" class="w-full h-auto rounded-lg my-4">
+                        <strong>作为副产品的臭氧：离子发生器和静电除尘器 (ESP)</strong>
+                        <p>这些技术会产生臭氧气体 ($O_3$)，这是一种已知的肺部刺激物。 EPA、FDA 和 CARB 等监管机构都警告或限制在有人空间使用产生臭氧的设备。</p>
+                        
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/FEF2F2/B91C1C?text=PCO 反应 -> 甲醛" alt="PCO Byproducts" class="w-full h-auto rounded-lg my-4">
+                        <strong>光催化氧化 (PCO)：功效 vs. 有害副产品</strong>
+                        <p>PCO 技术利用紫外线照射催化剂（例如 $TiO_2$）来破坏 VOC。</p>
+                        <p><strong>关键缺陷——不完全氧化：</strong> 科学研究反复表明，PCO 会产生有害副产品，包括<strong>甲醛</strong>和<strong>乙醛</strong>——已知的毒素和致癌物。</p>
+                        <p><strong>结论：</strong> 最安全的技术是“减法”技术（如 HEPA、碳），它们物理去除污染物，而不是“反应”技术（PCO、离子发生器），它们试图改变污染物并带来新的风险。</p>
+
+                        <h3>2.2 紫外线杀菌照射 (UV-C)</h3>
+                        <p>UV-C 的有效性取决于“停留时间”，在快速移动的气流中可能太短。此外，某些紫外线灯 (185nm) 会产生臭氧。安全系统必须仅使用 254nm 的灯。</p>
+                    </div>
+                </details>
+
+                <!-- Part 3 -->
+                <details>
+                    <summary>第 3 部分：结构外壳：机身和组件的材料</summary>
+                    <div class="details-content">
+                        <p>底盘和内部结构是长期、低水平化学物质释放的潜在来源，这会增加室内 VOC 水平。</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/F0FDF4/166534?text=安全材料：聚丙烯" alt="Polypropylene" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>3.1 电器中常见的热塑性塑料</h3>
+                        <ul>
+                            <li><strong>丙烯腈-丁二烯-苯乙烯 (ABS)：</strong> 坚固，光洁度好，但如果加热会释放苯乙烯单体。</li>
+                            <li><strong>聚丙烯 (PP)：</strong> 被认为是最安全的商业塑料之一。优异的耐化学性，经 FDA 批准可用于食品接触，且不含 BPA。</li>
+                        </ul>
+                        <p><strong>结论：</strong> 从健康角度来看，聚丙烯 (PP) 是更优的选择。</p>
+
+                        <h3>3.2 第三方材料认证的作用</h3>
+                        <!--  -->
+                        <img src="https://placehold.co/300x300/F0FDF4/166534?text=GREENGUARD+Gold" alt="GREENGUARD Gold Logo" class="w-48 h-auto rounded-full my-4 mx-auto">
+                        <strong>GREENGUARD 和 GREENGUARD Gold 认证：</strong>
+                        <p>由 Underwriters Laboratories (UL) 管理，该计划测试产品的低化学物质排放。 GREENGUARD Gold 标准更严格，专为敏感环境设计。</p>
+                        <p><strong>相关性：</strong> 获得 GREENGUARD Gold 认证的空气净化器可确保设备本身不会成为污染源。</p>
+                    </div>
+                </details>
+
+                <!-- Part 4 -->
+                <details>
+                    <summary>第 4 部分：全球安全与性能监管框架</summary>
+                    <div class="details-content">
+                        <p>本节综合了复杂的国际标准和法规。
+                        <!--  -->
+                        <img src="https://placehold.co/800x200/EFF6FF/1E40AF?text=全球标准：CARB, RoHS, AHAM" alt="Global Standards Logos" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>4.1 北美标准 (美国)</h3>
+                        <ul>
+                            <li><strong>EPA (环境保护局)：</strong> 提供指导，但不认证设备。警告臭氧。</li>
+                            <li><strong>CARB (加州空气资源委员会)：</strong> 运行美国最严格的强制性认证计划，将臭氧限制在 < 50 ppb。</li>
+                            <li><strong>AHAM (家用电器制造商协会)：</strong> 制定性能标准 (CADR)，测量去除烟雾、灰尘和花粉的速度和效率。</li>
+                        </ul>
+
+                        <h3>4.2 欧洲和瑞士法规</h3>
+                        <ul>
+                            <li><strong>RoHS (有害物质限制)：</strong> 一项欧盟指令，限制电子产品中的 10 种有害物质（例如铅、汞、邻苯二甲酸盐）。</li>
+                            <li><strong>REACH (化学品注册、评估、授权)：</strong> 管控化学品使用，并要求报告任何“高度关注物质” (SVHC)。</li>
+                        </ul>
+
+                        <h3>4.3 亚洲主要标准</h3>
+                        <p>中国 (GB/T)、日本 (JEM) 和韩国 (KC) 都有自己的标准，涵盖性能（类似于 CADR）、电气安全和能源效率。</p>
+
+                        <p><strong>结论：</strong> 没有一个标准涵盖所有内容。真正注重健康的评估需要“三位一体”的认证：<strong>性能</strong> (CADR)、<strong>副产品安全</strong> (CARB) 和<strong>材料排放</strong> (GREENGUARD Gold)。</p>
+                    </div>
+                </details>
+
+                <!-- Part 5 -->
+                <details>
+                    <summary>第 5 部分：综合与建议：选择最健康的空气净化器</summary>
+                    <div class="details-content">
+                        <p>最后一部分将所有先前的分析综合成一个实用的、可操作的框架。</p>
+                        <!--  -->
+                        <img src="https://placehold.co/800x300/E0F2FE/0891B2?text=蓝图：最佳空气净化器" alt="Optimal Purifier Blueprint" class="w-full h-auto rounded-lg my-4">
+
+                        <h3>5.1 基于健康的最佳空气净化器蓝图</h3>
+                        <ul>
+                            <li><strong>外壳：</strong> 聚丙烯 (PP) 并获得 <strong>GREENGUARD Gold</strong> 认证。</li>
+                            <li><strong>第 1 阶段 (气体)：</strong> 深床式、高等级、颗粒状<strong>椰壳</strong>活性炭（符合 ASTM）。</li>
+                            <li><strong>第 2 阶段 (颗粒)：</strong> 由<strong>合成聚合物</strong>（聚丙烯）介质制成、并使用低 VOC 胶水组装的真正 HEPA (H13+) 过滤器。</li>
+                            <li><strong>技术：</strong> <strong>仅被动式</strong>（过滤和吸附）。<strong>没有</strong>离子发生器、PCO 或 ESP。</li>
+                            <li><strong>合规性：</strong> <strong>CARB</strong> 认证（臭氧安全）和 <strong>CE 标志</strong>（符合 RoHS）。</li>
+                        </ul>
+
+                        <h3>5.2 验证框架：基于证据的清单</h3>
+                        <p>寻找“三位一体”的认证：</p>
+                        <ol class="list-decimal pl-6">
+                            <li><strong>CARB 认证：</strong> （不可或缺）保证臭氧安全。</li>
+                            <li><strong>GREENGUARD Gold 认证：</strong> 确认设备本身的化学物质排放量低。</li>
+                            <li><strong>AHAM 验证 (CADR)：</strong> 确认颗粒去除性能声明。</li>
+                        </ol>
+                        <p><strong>识别技术危险信号：</strong> 避免任何营销“电离”、“等离子”、“活性氧”的产品。对 PCO 持高度怀疑态度。</p>
+                        
+                        <h3>5.3 最终专家评估</h3>
+                        <p>使用高效机械过滤 (HEPA) 和高质量吸附 (活性炭) 的多级系统仍然是经过科学验证、最有效和最安全的方法。最大的健康风险不是来自久经考验的过滤器，而是来自产生有害副产品的电子“功能”和劣质结构材料的废气排放。</p>
+                    </div>
+                </details>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p>&copy; 2025 Meditrust. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ฟังก์ชันสำหรับเปลี่ยนภาษา
+        function setLanguage(lang) {
+            // ซ่อนเนื้อหาทั้งหมด
+            document.querySelectorAll('.lang-wrapper').forEach(function(el) {
+                el.classList.add('hidden');
+            });
+
+            // แสดงเนื้อหาของภาษาที่เลือก
+            const activeLangEl = document.getElementById('lang-' + lang);
+            if (activeLangEl) {
+                activeLangEl.classList.remove('hidden');
+            }
+
+            // อัปเดต state ของปุ่ม
+            document.querySelectorAll('.lang-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            const activeBtnEl = document.getElementById('btn-' + lang);
+            if (activeBtnEl) {
+                activeBtnEl.classList.add('active');
+            }
+
+            // อัปเดตแอตทริบิวต์ 'lang' ของแท็ก <html>
+            document.documentElement.lang = lang;
+            
+            // อัปเดตข้อความแบบ inline
+            document.querySelectorAll('.lang-content').forEach(function(el) {
+                if (el.dataset[lang]) {
+                    el.innerHTML = el.dataset[lang];
+                }
+            });
+        }
+
+        // ตั้งค่าภาษาเริ่มต้น (ไทย) เมื่อโหลดหน้า
+        document.addEventListener('DOMContentLoaded', function() {
+            setLanguage('th');
+        });
+    </script>
+
+</body>
+</html>
